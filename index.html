@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>তুমি কি বোকা? 😂</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3,#a18cd1);
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px 20px;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 40px #0003;
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  from {transform: scale(0);}
+  to {transform: scale(1);}
+}
+
+.emoji {
+  font-size: 85px;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  to {transform: translateY(-15px);}
+}
+
+h1 {
+  color: #ff4081;
+}
+
+p {
+  font-size: 18px;
+  color: #555;
+}
+
+button {
+  border: none;
+  padding: 13px 30px;
+  margin: 12px 6px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4081;
+  color: white;
+}
+
+#no {
+  background: #444;
+  color: white;
+  position: relative;
+}
+
+#result {
+  font-size: 22px;
+  color: #ff4081;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.heart {
+  position: absolute;
+  font-size: 25px;
+  animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+  from {transform: translateY(-100px) rotate(0);}
+  to {transform: translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="emoji" id="emoji">🤔</div>
+
+  <h1>একটা প্রশ্ন আছে! 😂</h1>
+
+  <p id="question">তুমি কি বোকা? 🤣</p>
+
+  <button id="yes" onclick="yesClick()">হ্যাঁ 😂</button>
+
+  <button id="no" onclick="noClick()">না 😎</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function yesClick() {
+  document.getElementById("emoji").innerHTML = "🤣";
+  document.getElementById("question").innerHTML =
+  "আমি জানতাম তুমি বোকা! 😂";
+
+  document.getElementById("result").innerHTML =
+  "Congratulations! তুমি বোকা দলের VIP সদস্য! 🏆";
+
+  document.getElementById("yes").style.display = "none";
+  document.getElementById("no").style.display = "none";
+}
+
+function noClick() {
+  const btn = document.getElementById("no");
+  btn.style.position = "fixed";
+
+  btn.style.left = Math.random() * 70 + 10 + "%";
+  btn.style.top = Math.random() * 70 + 10 + "%";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["😂","🤣","❤️","💖","🤡"][
+    Math.floor(Math.random()*5)
+  ];
+
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration = (2+Math.random()*4)+"s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 350);
+</script>
+
+</body>
+</html>
